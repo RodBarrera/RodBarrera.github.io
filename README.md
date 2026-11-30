@@ -10,6 +10,7 @@ Sitio publicado en https://rodbarrera.github.io
 - Content Security Policy restrictiva (`default-src 'none'`), sin scripts ni estilos en línea.
 - `/.well-known/security.txt` para divulgación responsable de vulnerabilidades (RFC 9116).
 - Correo protegido contra recolección automática.
+- Formulario de contacto con captcha de Cloudflare Turnstile; los mensajes se procesan en un servidor propio (no en un servicio de terceros) y la CSP solo permite enviarlos a ese destino.
 - Accesible (navegación por teclado, `prefers-reduced-motion`), adaptable a móviles y con estilos de impresión.
 - Metadatos Open Graph y datos estructurados (schema.org/Person).
 
