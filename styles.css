@@ -334,6 +334,16 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 .contact__foot a:hover { color: var(--paper); }
 @media (max-width: 760px) { .contact__grid { grid-template-columns: 1fr; align-items: start; } }
 
+/* Botón copiar correo */
+.email-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .75rem; }
+.copy-btn {
+  font: 500 .8rem/1 var(--body); color: var(--on-navy); background: transparent;
+  border: 1px solid rgba(232, 236, 242, .35); border-radius: 3px; padding: .35rem .6rem; cursor: pointer;
+  transition: border-color .2s var(--ease), background-color .2s var(--ease);
+}
+.copy-btn:hover { border-color: var(--on-navy); background: var(--navy-2); }
+.copy-status { font-size: .8rem; color: var(--on-navy-2); }
+
 /* ---------- Impresión: versión limpia para reclutadores ---------- */
 @media print {
   .nav, .skip-link, .hero__actions, .project__link, .contact__foot a { display: none !important; }

@@ -13,6 +13,21 @@
     a.textContent = addr;
   });
 
+  /* Copiar correo al portapapeles */
+  var copyBtn = document.querySelector(".js-copy");
+  var emailLink = document.querySelector(".js-email");
+  var copyStatus = document.querySelector(".copy-status");
+  if (copyBtn && emailLink && navigator.clipboard && window.isSecureContext) {
+    copyBtn.hidden = false;
+    copyBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(emailLink.textContent).then(function () {
+        copyBtn.textContent = "Copiado";
+        copyStatus.textContent = "Correo copiado al portapapeles";
+        setTimeout(function () { copyBtn.textContent = "Copiar"; copyStatus.textContent = ""; }, 2500);
+      });
+    });
+  }
+
   /* Menú móvil */
   var toggle = document.querySelector(".nav__toggle");
   var menu = document.getElementById("menu-movil");
