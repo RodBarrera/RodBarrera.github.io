@@ -312,10 +312,10 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 .contact { background: var(--navy); color: var(--on-navy); padding-top: var(--section-y); }
 .contact__grid {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 5rem); align-items: end; padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  gap: clamp(2.5rem, 6vw, 5rem); align-items: start; padding-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 .contact__title { font: 600 clamp(2.75rem, 7vw, 4.75rem)/.95 var(--display); letter-spacing: -.02em; color: var(--paper); }
-.contact__sub { margin-top: 1rem; color: var(--on-navy-2); max-width: 26rem; }
+.contact__sub { margin-top: 1rem; color: var(--on-navy-2); max-width: 28rem; margin-bottom: 2rem; }
 .contact__list > div {
   display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; align-items: baseline;
   padding-block: .9rem; border-top: 1px solid rgba(232, 236, 242, .15);
@@ -334,6 +334,31 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 .contact__foot a:hover { color: var(--paper); }
 @media (max-width: 760px) { .contact__grid { grid-template-columns: 1fr; align-items: start; } }
 
+/* Formulario de contacto */
+.form { display: grid; gap: 1.1rem; background: var(--navy-2); border-radius: 6px; padding: clamp(1.4rem, 3vw, 2rem); border-top: 3px solid var(--seal); }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.field { display: grid; gap: .4rem; }
+.field label { font-size: .9rem; font-weight: 500; color: var(--paper); }
+.field__opt { font-weight: 400; color: var(--on-navy-2); }
+.field input, .field textarea {
+  width: 100%; font: 400 1rem/1.5 var(--body); color: var(--paper);
+  background: var(--navy); border: 1px solid rgba(232, 236, 242, .2); border-radius: 4px;
+  padding: .7rem .8rem; transition: border-color .2s var(--ease);
+}
+.field textarea { resize: vertical; min-height: 8rem; }
+.field input:hover, .field textarea:hover { border-color: rgba(232, 236, 242, .4); }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--paper); box-shadow: 0 0 0 3px rgba(232, 236, 242, .15); }
+.field [aria-invalid="true"] { border-color: #E0677A; }
+.field--trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-turnstile { min-height: 65px; }
+.form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.form__actions .btn { border: 0; cursor: pointer; }
+.form__actions .btn:disabled { opacity: .6; cursor: progress; }
+.form__status { font-size: .95rem; color: var(--on-navy-2); }
+.form__status.is-ok { color: #8FD3A8; }
+.form__status.is-error { color: #F0A3AE; }
+@media (max-width: 560px) { .form__row { grid-template-columns: 1fr; } }
+
 /* Botón copiar correo */
 .email-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .75rem; }
 .copy-btn {
@@ -346,7 +371,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 
 /* ---------- Impresión: versión limpia para reclutadores ---------- */
 @media print {
-  .nav, .skip-link, .hero__actions, .project__link, .contact__foot a { display: none !important; }
+  .nav, .skip-link, .hero__actions, .project__link, .contact__foot a, .form { display: none !important; }
   body { font-size: 10.5pt; color: #000; }
   .hero, .contact, .project--feature, .scope, .section--tint { background: none !important; color: #000 !important; }
   .hero__name, .scope__title, .scope__item dt, .scope__seal, .contact__title,

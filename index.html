@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://brachinuzzlabs.com; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action https://brachinuzzlabs.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <title>Jorge Barrera Espinoza · Ingeniero en Ciberseguridad</title>
@@ -367,16 +367,51 @@
 <!-- Contacto -->
 <footer class="contact" id="contacto" aria-labelledby="contacto-title">
   <div class="wrap contact__grid">
-    <div>
+    <div class="contact__info">
       <h2 class="contact__title" id="contacto-title">Conversemos</h2>
-      <p class="contact__sub">Disponible para oportunidades laborales, auditorías y proyectos de seguridad.</p>
-    </div>
-    <dl class="contact__list">
+      <p class="contact__sub">Disponible para oportunidades laborales, auditorías y proyectos de seguridad. Escríbeme por el formulario o por cualquiera de estos medios.</p>
+      <dl class="contact__list">
       <div><dt>Correo</dt><dd class="email-row"><a class="js-email" data-u="rodbar74" data-d="hotmail.com" href="#contacto">rodbar74 [arroba] hotmail.com</a> <button type="button" class="copy-btn js-copy" hidden>Copiar</button><span class="copy-status" role="status" aria-live="polite"></span></dd></div>
       <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jorge-b-ba6339182/" target="_blank" rel="noopener noreferrer">Jorge Barrera Espinoza</a></dd></div>
       <div><dt>GitHub</dt><dd><a href="https://github.com/RodBarrera" target="_blank" rel="noopener noreferrer">RodBarrera</a></dd></div>
       <div><dt>Currículum</dt><dd><a href="assets/CV_Jorge_Barrera_Espinoza.pdf" download>Descargar PDF</a></dd></div>
     </dl>
+    </div>
+
+    <form class="form" id="form-contacto" action="https://brachinuzzlabs.com/contacto-portafolio.php" method="post" novalidate>
+      <div class="form__row">
+        <div class="field">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="f-correo">Correo</label>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-empresa">Empresa <span class="field__opt">(opcional)</span></label>
+        <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120">
+      </div>
+      <div class="field">
+        <label for="f-mensaje">Mensaje</label>
+        <textarea id="f-mensaje" name="mensaje" rows="5" minlength="10" maxlength="5000" required></textarea>
+      </div>
+
+      <!-- Trampa para bots: los humanos no ven este campo -->
+      <div class="field--trap" aria-hidden="true">
+        <label for="f-web">No llenar este campo</label>
+        <input id="f-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="ts" id="f-ts" value="">
+
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAFoW32FtTyWEMxD2" data-language="es" data-theme="dark"></div>
+
+      <div class="form__actions">
+        <button class="btn btn--light" type="submit">Enviar mensaje</button>
+        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
   </div>
   <div class="wrap"><div class="contact__foot-line"></div></div>
   <div class="wrap contact__foot">
@@ -385,6 +420,7 @@
   </div>
 </footer>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="script.js"></script>
 </body>
 </html>

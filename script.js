@@ -28,6 +28,75 @@
     });
   }
 
+  /* Formulario de contacto */
+  var form = document.getElementById("form-contacto");
+  if (form) {
+    var status = document.getElementById("form-status");
+    var ts = document.getElementById("f-ts");
+    var boton = form.querySelector("button[type=submit]");
+    if (ts) ts.value = String(Date.now());
+
+    var setStatus = function (texto, tipo) {
+      status.textContent = texto;
+      status.className = "form__status" + (tipo ? " is-" + tipo : "");
+    };
+
+    // Mensaje al volver de un envío sin JavaScript
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("enviado") === "1") setStatus("Mensaje enviado. Te responderé a la brevedad.", "ok");
+    if (params.get("error") === "1") setStatus("No se pudo enviar el mensaje. Revisa los datos e intenta de nuevo.", "error");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var campos = form.querySelectorAll("input[required], textarea[required]");
+      var primero = null;
+      campos.forEach(function (c) {
+        var ok = c.checkValidity();
+        c.setAttribute("aria-invalid", ok ? "false" : "true");
+        if (!ok && !primero) primero = c;
+      });
+      if (primero) {
+        setStatus("Completa tu nombre, un correo válido y un mensaje de al menos 10 caracteres.", "error");
+        primero.focus();
+        return;
+      }
+      var datos = new URLSearchParams(new FormData(form));
+      if (!datos.get("cf-turnstile-response")) {
+        setStatus("Espera a que se complete la verificación de seguridad.", "error");
+        return;
+      }
+
+      boton.disabled = true;
+      var textoBoton = boton.textContent;
+      boton.textContent = "Enviando…";
+      setStatus("", "");
+
+      fetch(form.action, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: datos
+      })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (res) {
+          if (res.ok) {
+            form.reset();
+            if (ts) ts.value = String(Date.now());
+            setStatus(res.mensaje || "Mensaje enviado.", "ok");
+          } else {
+            setStatus(res.mensaje || "No se pudo enviar el mensaje. Intenta de nuevo.", "error");
+          }
+        })
+        .catch(function () {
+          setStatus("No se pudo conectar. Escríbeme directamente a mi correo.", "error");
+        })
+        .then(function () {
+          if (window.turnstile) { try { window.turnstile.reset(); } catch (err) {} }
+          boton.disabled = false;
+          boton.textContent = textoBoton;
+        });
+    });
+  }
+
   /* Menú móvil */
   var toggle = document.querySelector(".nav__toggle");
   var menu = document.getElementById("menu-movil");
