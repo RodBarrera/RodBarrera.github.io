@@ -283,6 +283,10 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 .degree .degree__desc { color: var(--slate); font-weight: 400; margin-top: .5rem; max-width: 40rem; }
 
 .subhead { font: 600 1.2rem/1.2 var(--display); margin-bottom: .75rem; }
+.subhead-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.subhead-row .subhead { margin-bottom: 0; }
+.verify-link { font-size: .9rem; font-weight: 500; color: var(--navy); }
+.verify-link:hover { color: var(--seal); }
 .certs { margin-bottom: 2.5rem; border-top: 1px solid var(--rule); }
 .certs:last-child { margin-bottom: 0; }
 .cert {
